@@ -510,6 +510,69 @@
                 display: none;
             }
         }
+
+
+        /* Responsive table container */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+/* Wrapper for horizontal scroll (extra safety) */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* FULL responsive table fix */
+@media (max-width: 600px) {
+
+    /* Table becomes block layout */
+    .form-table thead {
+        display: none !important;
+    }
+
+    .form-table,
+    .form-table tbody,
+    .form-table tr,
+    .form-table td {
+        display: block;
+        width: 100% !important;
+    }
+
+    /* Each row becomes card style */
+    .form-table tr {
+        margin-bottom: 12px;
+        background: #fff;
+        padding: 12px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* td layout */
+    .form-table td {
+        border-bottom: 1px solid #eee;
+        padding: 8px 10px;
+        text-align: left; /* FIX: No left-shift issues now */
+        position: relative;
+        padding-left: 0;
+    }
+
+    /* Labels (left side) */
+    .form-table td::before {
+        content: attr(data-title);  /* Fixed version */
+        font-weight: 700;
+        color: #444;
+        margin-bottom: 3px;
+        display: block;
+        font-size: 13px;
+    }
+}
+
+        
     </style>
 </head>
 
@@ -635,18 +698,20 @@
 
             <div class="coa-form">
                 <h3 style="color: #2c3e50; margin-bottom: 15px;">Test Results Entry</h3>
-                <table class="form-table" id="testTable">
-                    <thead>
-                        <tr>
-                            <th style="width: 30%;">Test</th>
-                            <th style="width: 40%;">Specification</th>
-                            <th style="width: 30%;">Reporting Value</th>
-                        </tr>
-                    </thead>
-                    <tbody id="testTableBody">
-                        <!-- Will be populated dynamically -->
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table class="form-table" id="testTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Test</th>
+                                <th style="width: 40%;">Specification</th>
+                                <th style="width: 30%;">Reporting Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="testTableBody">
+                            <!-- Will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div id="errorMessage" class="error-message">
