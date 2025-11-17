@@ -1,24 +1,14 @@
 {
   "version": 2,
   "name": "coa-generator-ccpl",
-  "routes": [
-    {
-      "src": "/",
-      "dest": "/login.html"
-    },
-    {
-      "src": "/login",
-      "dest": "/login.html"
-    },
-    {
-      "src": "/app",
-      "dest": "/index.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
-    }
+
+  "rewrites": [
+    { "source": "/", "destination": "/login.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/app", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/$1" }
   ],
+
   "headers": [
     {
       "source": "/(.*)",
